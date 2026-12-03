@@ -1,0 +1,31 @@
+name: Respaldo Trimestral Backend y Codigo (Cada 3 meses)
+
+on:
+  schedule:
+    # Se ejecuta el dia 1 de Enero, Abril, Julio y Octubre a las 04:00 UTC
+    - cron: '0 4 1 1,4,7,10 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backup-system:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio completo
+        uses: actions/checkout@v4
+
+      - name: Empaquetar Backend y Frontend en ZIP
+        run: |
+          mkdir -p backups/sistema
+          FECHA=$(date +%Y-%m-%d)
+          zip -r "backups/sistema/ferreteria_full_backup_${FECHA}.zip" . -x "*.git*" "backups/*"
+
+      - name: Guardar archivo ZIP en el repositorio
+        run: |
+          git config user.name "GitHub Actions Backup Bot"
+          git config user.email "actions@github.com"
+          git add backups/sistema/
+          git commit -m "chore(backup): respaldo trimestral de codigo y backend $(date +%Y-%m-%d)" || echo "Sin cambios"
+          git push
