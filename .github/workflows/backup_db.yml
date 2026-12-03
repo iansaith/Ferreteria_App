@@ -1,0 +1,38 @@
+name: Respaldo Automatico Base de Datos (Cada 15 dias)
+
+on:
+  schedule:
+    # Se ejecuta a las 03:00 UTC los dias 1 y 16 de cada mes (cada 15 dias)
+    - cron: '0 3 1,16 * *'
+  workflow_dispatch: # Permite ejecutarlo manualmente cuando quieras probarlo
+
+permissions:
+  contents: write
+
+jobs:
+  backup-postgres:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar cliente PostgreSQL 16
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Generar Dump SQL desde Supabase
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          mkdir -p backups/database
+          FECHA=$(date +%Y-%m-%d)
+          pg_dump "$DB_URL" --no-owner --no-acl --clean --if-exists > "backups/database/ferreteria_db_${FECHA}.sql"
+
+      - name: Guardar respaldo en GitHub
+        run: |
+          git config user.name "GitHub Actions Backup Bot"
+          git config user.email "actions@github.com"
+          git add backups/database/
+          git commit -m "chore(backup): respaldo automatico BD $(date +%Y-%m-%d)" || echo "Sin cambios"
+          git push
