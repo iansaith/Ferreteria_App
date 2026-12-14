@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict pKRDa0DNSBzfpdTccreNWJLH6HBKoCkUHvA7ftbe2S8ioDRJN1FDgR4WbYfqClK
+\restrict 0VUcNovnez03ZfjayOm2tPLTqK9HUHqfaQ1CAZUmAidfiWbRPVsVQSdkg3SnpbV
 
 -- Dumped from database version 17.11
 -- Dumped by pg_dump version 18.7 (Ubuntu 18.7-1.pgdg26.04+5)
@@ -6393,6 +6393,10 @@ COPY public.movimiento_inventario (idmovimiento_inventario, fecha_movimiento, ti
 41	2026-12-14 01:48:59.115736	Salida	5	\N	Efectivo	3	14
 43	2026-12-14 01:51:52.957495	Entrada	5	0.00	\N	3	14
 52	2026-12-14 01:57:10.163598	Entrada	5	0.00	\N	3	14
+53	2026-12-14 02:15:36.785018	Entrada	5	0.00	\N	3	14
+54	2026-12-14 02:22:32.370177	Entrada	5	0.00	\N	3	14
+55	2026-12-14 03:54:33.850368	Entrada	20	\N	\N	\N	15
+56	2026-12-14 04:05:32.497634	Salida	1	\N	Efectivo	9	1
 \.
 
 
@@ -6416,6 +6420,7 @@ COPY public.producto (idproducto, nombre_producto, imagen, stock_minimo, ubicaci
 12	metro	https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNY_wUONdmHTJLPSyWwgW-bRudnXfDWg-iFZnCePA4ROnHtkcyEHkkfs1I&s=10	13	Estante 2	30000.00	10000.00	20000.00	1	1	1
 1	Martillo	https://m.media-amazon.com/images/I/61sfT0tsomL.jpg	10	Estante 1	45000.00	35000.00	10000.00	1	1	1
 14	prueba		10	Estante 1	20.00	12.00	8.00	\N	2	1
+15	Producto PA05 1797220437433		5	Estante 1	15000.00	10000.00	5000.00	1	1	1
 \.
 
 
@@ -6447,12 +6452,14 @@ COPY public.roles (idroles, nombre_rol) FROM stdin;
 
 COPY public.usuarios (idusuarios, nombre, email, roles_idroles, contrasena, activo, codigo_recuperacion, expira_codigo) FROM stdin;
 9	ian	iansaithespitia@gmail.com	1	$2a$06$z.nitGeg1eVNOjfWAjrIEObgxq8FrnB5LDENfFk4W27snliqrTrLu	1	614740	\N
-19	prueba1	prueba1@gmail.com	2	$2a$06$2ZLH8ALKXNs7E88r0ERDs.GfKtmsXoBWbd88mQ6qFVWhj1TaJ8wpC	1	\N	\N
 20	prueba3	3@gmail.com	2	$2a$06$fdbhL69jLRs6amFJv1Oba.7y51oHY3ljrGMgYI2AquwZTHwT1hZj6	0	\N	\N
 23	Admin	tu_correo@ejemplo.com	1	$2a$06$SdWr51MDzBtwu/4KLC4HT.JKD4i5cl6grf53DJv6Cqn4TzHMlnqyS	1	\N	\N
 3	admin	admin@gmail.com	1	$2a$06$60SLoma1R0bXcmEqdRWWCeYGF5/EJ06v8TmH0GPWHjKf4A0QeRc1m	1	\N	\N
 1	Brayan	brayanandresgomezcardona@gmail.com	1	$2a$06$XusOIO.W/BpsfmURxY1BZuyatpxGHtwASbllGLBQU4FmdozEw3tam	1	\N	\N
 22	4	4@gmail.com	1	$2a$06$zrmXNMXgl0qpa4jfPMtHKeMZS/QH1SkJCO5PXcHCJqmQAjFssbX5a	1	\N	\N
+27	juan	juan@gmail.com	2	$2a$06$tlKFXjZwGgAaInJhjqYV2.yD4j0MVXouTLTIPk6XIjJFmGwkBDQNm	0	\N	\N
+28	Prueba Automatizada 1797214832518	prueba1797214832518@example.com	2	$2a$06$YBzfukXOMvkUjOdWIfDnie425XL157RPBtx5tFnCrWE/K46rF8VfW	0	\N	\N
+30	prueba1	prueba1@gmail.com	2	$2a$06$zVffqUFACAUGGg7nEra9E.hbFj7xG5VHU6mJ0OILnVrS3Ka2Pc0KG	1	\N	\N
 13	prueba	p@gmail.com	2	$2a$06$p/3K2RyULTNMDMURycKSz.2NNWTC2E.e2mCCK4dO42IgQJ1luzuBm	1	\N	\N
 7	andres	andres@gmail.com	2	$2a$06$sV8GL41luqwy2i0F4gPpxer8pqpoA8TOynclR9Zx8AVWeAe1Lu.tS	1	\N	\N
 8	Emelly	lozadavalentina764@gmail.com	1	$2a$06$nVbbzgoLbsBCNj0BjddiqeoFHjHvDH6o2N.nQ3hMy15X/qz2vBjf6	1	\N	\N
@@ -6771,7 +6778,7 @@ SELECT pg_catalog.setval('public.categoria_idcategoria_seq', 5, true);
 -- Name: movimiento_inventario_idmovimiento_inventario_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.movimiento_inventario_idmovimiento_inventario_seq', 52, true);
+SELECT pg_catalog.setval('public.movimiento_inventario_idmovimiento_inventario_seq', 56, true);
 
 
 --
@@ -6785,7 +6792,7 @@ SELECT pg_catalog.setval('public.password_resets_id_seq', 1, false);
 -- Name: producto_idproducto_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.producto_idproducto_seq', 14, true);
+SELECT pg_catalog.setval('public.producto_idproducto_seq', 15, true);
 
 
 --
@@ -6806,7 +6813,7 @@ SELECT pg_catalog.setval('public.roles_idroles_seq', 2, true);
 -- Name: usuarios_idusuarios_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.usuarios_idusuarios_seq', 26, true);
+SELECT pg_catalog.setval('public.usuarios_idusuarios_seq', 30, true);
 
 
 --
@@ -8667,5 +8674,5 @@ CREATE EVENT TRIGGER pgrst_drop_watch ON sql_drop
 -- PostgreSQL database dump complete
 --
 
-\unrestrict pKRDa0DNSBzfpdTccreNWJLH6HBKoCkUHvA7ftbe2S8ioDRJN1FDgR4WbYfqClK
+\unrestrict 0VUcNovnez03ZfjayOm2tPLTqK9HUHqfaQ1CAZUmAidfiWbRPVsVQSdkg3SnpbV
 
